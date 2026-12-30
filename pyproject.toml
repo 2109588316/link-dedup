@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "link-dedup"
+version = "0.1.0"
+description = "浏览器收藏链接去重报告工具：解析导出的书签 HTML，忽略跟踪参数找出重复链接并建议保留，只读不改文件。"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["bookmarks", "links", "dedup", "cli", "收藏去重"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+link-dedup = "link_dedup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
